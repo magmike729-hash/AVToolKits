@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projector Brightness Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate screen brightness in foot-lamberts and nits using lumens, screen size, and gain." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>Projector Brightness Calculator</h1>
+          <p class="description">Estimate screen brightness in foot-lamberts and nits using lumens, screen size, and gain.</p>
+        </div>
+        <div class="badge">Video</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="pj_lumens">Projector lumens</label><input id="pj_lumens" type="number" value="5000" min="0" step="1" /></div>
+          <div><label for="pj_diag">Screen diagonal (in)</label><input id="pj_diag" type="number" value="150" min="1" step="1" /></div>
+          <div><label for="pj_ratio">Aspect ratio</label><select id="pj_ratio"><option value="16:9" selected>16:9</option><option value="16:10">16:10</option><option value="4:3">4:3</option><option value="21:9">21:9</option></select></div>
+          <div><label for="pj_gain">Screen gain</label><input id="pj_gain" type="number" value="1.0" min="0.1" step="0.1" /></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcProjector()">Calculate</button><button class="btn ghost" onclick="resetResult('pj_result')">Clear</button></div>
+        <div id="pj_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

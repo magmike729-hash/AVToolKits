@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPL Distance Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate SPL at a new distance using inverse square law in free field." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>SPL Distance Calculator</h1>
+          <p class="description">Estimate SPL at a new distance using inverse square law in free field.</p>
+        </div>
+        <div class="badge">Audio</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="spl_ref">Reference SPL (dB)</label><input id="spl_ref" type="number" value="100" step="0.1" /></div>
+          <div><label for="spl_ref_dist">Reference distance</label><input id="spl_ref_dist" type="number" value="1" min="0.01" step="0.01" /></div>
+          <div><label for="spl_target_dist">Target distance</label><input id="spl_target_dist" type="number" value="8" min="0.01" step="0.01" /></div>
+          <div><label for="spl_units">Units</label><select id="spl_units"><option value="m">Meters</option><option value="ft">Feet</option></select></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcSPL()">Calculate</button><button class="btn ghost" onclick="resetResult('spl_result')">Clear</button></div>
+        <div id="spl_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

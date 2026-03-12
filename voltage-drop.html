@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voltage Drop Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate voltage drop for copper conductors using approximate resistance values per 1000 ft." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>Voltage Drop Calculator</h1>
+          <p class="description">Estimate voltage drop for copper conductors using approximate resistance values per 1000 ft.</p>
+        </div>
+        <div class="badge">Power</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="vd_voltage">System voltage</label><input id="vd_voltage" type="number" value="120" min="1" step="1" /></div>
+          <div><label for="vd_current">Current (A)</label><input id="vd_current" type="number" value="12" min="0" step="0.1" /></div>
+          <div><label for="vd_length">One-way length (ft)</label><input id="vd_length" type="number" value="150" min="0" step="1" /></div>
+          <div><label for="vd_awg">Wire gauge (AWG)</label><select id="vd_awg"><option>18</option><option>16</option><option>14</option><option>12</option><option selected>10</option><option>8</option><option>6</option><option>4</option><option>2</option><option>1</option></select></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcVoltageDrop()">Calculate</button><button class="btn ghost" onclick="resetResult('vd_result')">Clear</button></div>
+        <div id="vd_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

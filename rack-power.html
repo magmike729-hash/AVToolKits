@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rack Power Load Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate current draw, 80% continuous load target, and recommended branch circuit count." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>Rack Power Load Calculator</h1>
+          <p class="description">Estimate current draw, 80% continuous load target, and recommended branch circuit count.</p>
+        </div>
+        <div class="badge">Power</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="rack_total_watts">Total equipment watts</label><input id="rack_total_watts" type="number" value="1800" min="0" step="1" /></div>
+          <div><label for="rack_voltage">Voltage</label><select id="rack_voltage"><option value="120">120 V</option><option value="208">208 V</option><option value="230">230 V</option><option value="240">240 V</option></select></div>
+          <div><label for="rack_circuit">Circuit size</label><select id="rack_circuit"><option value="15">15 A</option><option value="20" selected>20 A</option><option value="30">30 A</option></select></div>
+          <div><label for="rack_pf">Power factor / derate</label><input id="rack_pf" type="number" value="1" min="0.1" max="1" step="0.01" /></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcRackPower()">Calculate</button><button class="btn ghost" onclick="resetResult('rack_result')">Clear</button></div>
+        <div id="rack_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaker Coverage Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate horizontal and vertical coverage footprint from throw distance and nominal horn angle." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>Speaker Coverage Calculator</h1>
+          <p class="description">Estimate horizontal and vertical coverage footprint from throw distance and nominal horn angle.</p>
+        </div>
+        <div class="badge">Audio</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="sp_distance">Throw distance</label><input id="sp_distance" type="number" value="30" min="0.01" step="0.01" /></div>
+          <div><label for="sp_units">Units</label><select id="sp_units"><option value="ft">Feet</option><option value="m">Meters</option></select></div>
+          <div><label for="sp_angle_h">Horizontal angle (°)</label><input id="sp_angle_h" type="number" value="90" min="1" step="0.1" /></div>
+          <div><label for="sp_angle_v">Vertical angle (°)</label><input id="sp_angle_v" type="number" value="60" min="1" step="0.1" /></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcSpeakerCoverage()">Calculate</button><button class="btn ghost" onclick="resetResult('speaker_result')">Clear</button></div>
+        <div id="speaker_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        <div class="diagram">
+          <svg viewBox="0 0 420 140">
+            <line x1="28" y1="70" x2="388" y2="70" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+            <circle cx="42" cy="70" r="6" fill="rgba(110,169,255,.9)"/>
+            <path d="M42 70 L330 18 M42 70 L330 122" stroke="rgba(139,241,210,.8)" stroke-width="2"/>
+            <path d="M330 18 L330 122" stroke="rgba(139,241,210,.35)" stroke-width="2" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

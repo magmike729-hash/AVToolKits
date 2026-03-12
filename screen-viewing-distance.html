@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Size / Viewing Distance Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate screen dimensions and near/far viewing distances using image-height multipliers." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>Screen Size / Viewing Distance Calculator</h1>
+          <p class="description">Estimate screen dimensions and near/far viewing distances using image-height multipliers.</p>
+        </div>
+        <div class="badge">Layout</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="sv_diag">Screen diagonal (in)</label><input id="sv_diag" type="number" value="120" min="1" step="1" /></div>
+          <div><label for="sv_ratio">Aspect ratio</label><select id="sv_ratio"><option value="16:9" selected>16:9</option><option value="16:10">16:10</option><option value="4:3">4:3</option><option value="21:9">21:9</option></select></div>
+          <div><label for="sv_near">Near multiplier × image height</label><input id="sv_near" type="number" value="2" min="0.1" step="0.1" /></div>
+          <div><label for="sv_far">Far multiplier × image height</label><input id="sv_far" type="number" value="6" min="0.1" step="0.1" /></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcScreenView()">Calculate</button><button class="btn ghost" onclick="resetResult('sv_result')">Clear</button></div>
+        <div id="sv_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

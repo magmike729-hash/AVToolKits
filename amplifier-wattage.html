@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amplifier Wattage Calculator | AV Toolkit</title>
+  <meta name="description" content="Estimate amplifier target from speaker RMS power and desired headroom strategy." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="speaker-coverage.html">Speaker Coverage</a>
+      <a href="spl-calculator.html">SPL Distance</a>
+      <a href="rack-power.html">Rack Power</a>
+      <a href="amplifier-wattage.html">Amplifier Wattage</a>
+      <a href="voltage-drop.html">Voltage Drop</a>
+      <a href="cable-gauge.html">Cable Gauge</a>
+      <a href="projector-brightness.html">Projector Brightness</a>
+      <a href="screen-viewing-distance.html">Screen Viewing Distance</a>
+    </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <a class="back" href="index.html">← Back to home</a>
+
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>Amplifier Wattage Calculator</h1>
+          <p class="description">Estimate amplifier target from speaker RMS power and desired headroom strategy.</p>
+        </div>
+        <div class="badge">Audio</div>
+      </div>
+      
+        <div class="fields">
+          <div><label for="amp_speaker_rms">Speaker RMS (W)</label><input id="amp_speaker_rms" type="number" value="400" min="1" step="1" /></div>
+          <div><label for="amp_channels">Channels</label><input id="amp_channels" type="number" value="2" min="1" step="1" /></div>
+          <div><label for="amp_headroom">Headroom</label><select id="amp_headroom"><option value="1.0">0 dB (1.0×)</option><option value="1.26">1 dB (1.26×)</option><option value="1.58">2 dB (1.58×)</option><option value="2.0" selected>3 dB (2.0×)</option></select></div>
+          <div><label for="amp_load">Nominal load (Ω)</label><select id="amp_load"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></div>
+        </div>
+        <div class="actions"><button class="btn primary" onclick="calcAmp()">Calculate</button><button class="btn ghost" onclick="resetResult('amp_result')">Clear</button></div>
+        <div id="amp_result" class="result"><div class="muted">Enter values and calculate.</div></div>
+        
+    </section>
+
+    <div class="footer">These calculators are for fast estimating and early-stage design, not final engineered sign-off.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

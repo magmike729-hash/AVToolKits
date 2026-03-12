@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AV Toolkit</title>
+  <meta name="description" content="Professional AV and audio calculators for system design, rack power, voltage drop, projection brightness, and screen layout." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">AV Toolkit</div>
+        <div class="nav-links">
+          <a href="speaker-coverage.html">Speaker Coverage</a>
+          <a href="spl-calculator.html">SPL Distance</a>
+          <a href="rack-power.html">Rack Power</a>
+          <a href="projector-brightness.html">Projector Brightness</a>
+        </div>
+      </div>
+      <button class="btn ghost" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">AV Toolkit</div>
+      <h1>Professional audio and AV calculators</h1>
+      <p class="lead">A clean multi-page toolkit for speaker coverage, SPL loss, rack power, amplifier sizing, voltage drop, cable gauge, projector brightness, and viewing distance.</p>
+
+      <div class="grid">
+        <div class="tool-card">
+          <h3>Speaker Coverage</h3>
+          <p>Estimate horizontal and vertical coverage footprint from throw distance and coverage angle.</p>
+          <a class="btn primary" href="speaker-coverage.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>SPL Distance</h3>
+          <p>Estimate SPL loss over distance using free-field inverse square law.</p>
+          <a class="btn primary" href="spl-calculator.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>Rack Power</h3>
+          <p>Estimate current draw, circuit loading, and recommended branch circuit count.</p>
+          <a class="btn primary" href="rack-power.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>Amplifier Wattage</h3>
+          <p>Get a fast amplifier power target from speaker RMS and headroom strategy.</p>
+          <a class="btn primary" href="amplifier-wattage.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>Voltage Drop</h3>
+          <p>Estimate drop over copper conductors for fast field decisions.</p>
+          <a class="btn primary" href="voltage-drop.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>Cable Gauge</h3>
+          <p>Find the smallest AWG that stays within your drop target.</p>
+          <a class="btn primary" href="cable-gauge.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>Projector Brightness</h3>
+          <p>Estimate screen brightness in foot-lamberts and nits.</p>
+          <a class="btn primary" href="projector-brightness.html">Open</a>
+        </div>
+        <div class="tool-card">
+          <h3>Screen Viewing Distance</h3>
+          <p>Estimate screen dimensions and near/far seating distances.</p>
+          <a class="btn primary" href="screen-viewing-distance.html">Open</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      This structure is ready for GitHub Pages. Upload all files into one repository root, then enable Pages from the main branch. Each calculator now has its own URL path, which is much better for SEO and sharing.
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
